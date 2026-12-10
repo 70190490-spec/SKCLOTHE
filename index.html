@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zari & Noor Couture</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background: #fbf7f2; color: #222; }
+
+    header {
+      background: #5e1326;
+      color: #fff;
+      padding: 15px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .brand { font-size: 22px; font-weight: bold; }
+    .brand span { color: #f5c85c; }
+
+    .cats { display: flex; gap: 8px; flex-wrap: wrap; }
+    .cats button {
+      background: #7c2038;
+      color: #fff;
+      border: 1px solid #a84962;
+      padding: 7px 13px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .cats button.active {
+      background: #f5c85c;
+      color: #222;
+      font-weight: bold;
+      border-color: #f5c85c;
+    }
+
+    .cart-top-btn {
+      background: #f5c85c;
+      color: #222;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .wrap { max-width: 1180px; margin: 25px auto; padding: 0 5%; }
+    h1.heading { font-size: 26px; color: #5e1326; margin-bottom: 18px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .box {
+      background: #fff;
+      border: 1px solid #e4d7ca;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .banner-pic {
+      height: 150px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      padding: 12px;
+      text-align: center;
+    }
+    .banner-pic small {
+      background: rgba(0,0,0,0.28);
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      margin-bottom: 8px;
+    }
+    .banner-pic strong { font-size: 18px; color: #ffe299; }
+
+    .content { padding: 15px; display: flex; flex-direction: column; flex: 1; }
+    .content p { font-size: 13px; color: #555; margin: 6px 0 12px; flex: 1; }
+    .cost { font-size: 18px; font-weight: bold; color: #5e1326; margin-bottom: 10px; }
+
+    label { display: block; font-size: 12px; font-weight: bold; margin-bottom: 4px; }
+    select, input {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 13px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+
+    .btn-main {
+      width: 100%;
+      background: #5e1326;
+      color: #fff;
+      border: none;
+      padding: 10px;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-main:hover { background: #3f0b18; }
+
+    /* Drawer */
+    .drawer-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      display: none;
+      justify-content: flex-end;
+      z-index: 999;
+    }
+    .drawer-bg.open { display: flex; }
+    .drawer {
+      width: 100%;
+      max-width: 390px;
+      background: #fff;
+      height: 100%;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .x-btn {
+      background: #eee;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .cart-list { flex: 1; }
+    .c-row {
+      border-bottom: 1px solid #eee;
+      padding: 10px 0;
+      font-size: 13px;
+    }
+    .c-row div { color: #666; font-size: 12px; margin: 3px 0; }
+    .c-actions { display: flex; gap: 6px; align-items: center; margin-top: 6px; }
+    .c-actions button {
+      padding: 3px 9px;
+      border: 1px solid #ccc;
+      background: #f7f7f7;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .total-box {
+      border-top: 1px solid #ddd;
+      padding-top: 12px;
+      margin-top: 12px;
+      font-weight: bold;
+      font-size: 16px;
+      color: #5e1326;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    /* Receipt */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 15px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      padding: 22px;
+      border-radius: 8px;
+      max-width: 420px;
+      width: 100%;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">Zari <span>&</span> Noor</div>
+    <div class="cats">
+      <button class="active" onclick="pickCat('All', this)">All Dresses</button>
+      <button onclick="pickCat('Bridal Lehnga', this)">Bridal Lehngas</button>
+      <button onclick="pickCat('Unstitched', this)">Unstitched 3-Piece</button>
+      <button onclick="pickCat('Festive', this)">Festive Wear</button>
+    </div>
+    <button class="cart-top-btn" onclick="toggleDrawer(true)">Cart (<span id="topCount">0</span>)</button>
+  </header>
+
+  <div class="wrap">
+    <h1 class="heading" id="mainHeading">All Dresses</h1>
+    <div class="grid" id="dressGrid"></div>
+  </div>
+
+  <div class="drawer-bg" id="drawerBg">
+    <div class="drawer">
+      <div class="drawer-head">
+        <h3>Your Cart</h3>
+        <button class="x-btn" onclick="toggleDrawer(false)">×</button>
+      </div>
+      <div class="cart-list" id="cartList"></div>
+      <div id="checkoutForm" style="display:none; border-top:1px solid #ddd; padding-top:12px; margin-top:10px;">
+        <div class="total-box">
+          <span>Total + Rs.250 Delivery:</span>
+          <span id="finalPayable">Rs. 0</span>
+        </div>
+        <input type="text" id="buyerName" placeholder="Full Name *" />
+        <input type="text" id="buyerPhone" placeholder="Phone / WhatsApp *" />
+        <input type="text" id="buyerAddress" placeholder="Delivery Address & City *" />
+        <button class="btn-main" style="background:#d99e26; color:#111;" onclick="submitOrder()">Confirm Order</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="modalBg">
+    <div class="modal-box" id="modalContent"></div>
+  </div>
+
+  <script>
+    var items = [
+      { id: 1, name: "Crimson Velvet Bridal Lehnga", cat: "Bridal Lehnga", price: 75000, bg: "#6b1226", desc: "Heavy zardozi embroidered velvet lehnga, blouse & dupatta." },
+      { id: 2, name: "Emerald Silk Bridal Lehnga", cat: "Bridal Lehnga", price: 62000, bg: "#14533e", desc: "Pure raw silk flared lehnga with gold dabka border." },
+      { id: 3, name: "Rose Lawn Unstitched 3-Piece", cat: "Unstitched", price: 5500, bg: "#8c2d4b", desc: "Unstitched embroidered lawn shirt, trouser & silk dupatta." },
+      { id: 4, name: "Banarasi Silk Unstitched Suit", cat: "Unstitched", price: 10500, bg: "#7d460b", desc: "Unstitched jacquard raw silk suit with tissue dupatta." },
+      { id: 5, name: "Velvet Unstitched Shawl Suit", cat: "Unstitched", price: 13500, bg: "#4a1742", desc: "Unstitched micro velvet suit with embroidered shawl." },
+      { id: 6, name: "Ivory Gold Festive Gharara", cat: "Festive", price: 19500, bg: "#6b5030", desc: "Festive embroidered kurti with flared gharara & dupatta." }
+    ];
+
+    var currentCat = "All";
+    var bag = [];
+
+    function pickCat(cat, btn) {
+      currentCat = cat;
+      document.getElementById("mainHeading").innerText = cat === "All" ? "All Dresses" : cat;
+      var btns = document.querySelectorAll(".cats button");
+      for (var i = 0; i < btns.length; i++) btns[i].classList.remove("active");
+      if (btn) btn.classList.add("active");
+      drawGrid();
+    }
+
+    function drawGrid() {
+      var html = "";
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i];
+        if (currentCat !== "All" && it.cat !== currentCat) continue;
+
+        html += '<div class="box">' +
+          '<div class="banner-pic" style="background:' + it.bg + ';">' +
+            '<small>' + it.cat + '</small>' +
+            '<strong>' + it.name + '</strong>' +
+          '</div>' +
+          '<div class="content">' +
+            '<p>' + it.desc + '</p>' +
+            '<div class="cost">Rs. ' + it.price.toLocaleString() + '</div>' +
+            '<label>Select Option:</label>' +
+            '<select id="opt-' + it.id + '">' +
+              '<option value="Unstitched Fabric (+Rs.0)|0">Unstitched Fabric (+Rs. 0)</option>' +
+              '<option value="Stitched Small (+Rs.3,000)|3000">Stitched Small (+Rs. 3,000)</option>' +
+              '<option value="Stitched Medium (+Rs.3,000)|3000">Stitched Medium (+Rs. 3,000)</option>' +
+              '<option value="Stitched Large (+Rs.3,000)|3000">Stitched Large (+Rs. 3,000)</option>' +
+            '</select>' +
+            '<button class="btn-main" onclick="addToBag(' + it.id + ')">Add to Cart</button>' +
+          '</div>' +
+        '</div>';
+      }
+      document.getElementById("dressGrid").innerHTML = html;
+    }
+
+    function addToBag(id) {
+      var prod = null;
+      for (var i = 0; i < items.length; i++) {
+        if (items[i].id === id) prod = items[i];
+      }
+      var parts = document.getElementById("opt-" + id).value.split("|");
+      var optText = parts[0];
+      var extra = Number(parts[1]);
+      var unit = prod.price + extra;
+
+      var existing = null;
+      for (var j = 0; j < bag.length; j++) {
+        if (bag[j].name === prod.name && bag[j].opt === optText) existing = bag[j];
+      }
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        bag.push({ name: prod.name, opt: optText, price: unit, qty: 1 });
+      }
+      drawBag();
+      toggleDrawer(true);
+    }
+
+    function stepQty(idx, d) {
+      bag[idx].qty += d;
+      if (bag[idx].qty <= 0) bag.splice(idx, 1);
+      drawBag();
+    }
+
+    function drawBag() {
+      var count = 0;
+      var sub = 0;
+      var html = "";
+
+      for (var i = 0; i < bag.length; i++) {
+        count += bag[i].qty;
+        sub += bag[i].price * bag[i].qty;
+        html += '<div class="c-row">' +
+          '<b>' + bag[i].name + '</b>' +
+          '<div>' + bag[i].opt + '</div>' +
+          '<strong>Rs. ' + (bag[i].price * bag[i].qty).toLocaleString() + '</strong>' +
+          '<div class="c-actions">' +
+            '<button onclick="stepQty(' + i + ', -1)">-</button>' +
+            '<span>' + bag[i].qty + '</span>' +
+            '<button onclick="stepQty(' + i + ', 1)">+</button>' +
+          '</div>' +
+        '</div>';
+      }
+
+      document.getElementById("topCount").innerText = count;
+      var listEl = document.getElementById("cartList");
+      var formEl = document.getElementById("checkoutForm");
+
+      if (bag.length === 0) {
+        listEl.innerHTML = "<p style='color:#666; margin-top:25px;'>Cart is empty.</p>";
+        formEl.style.display = "none";
+      } else {
+        listEl.innerHTML = html;
+        formEl.style.display = "block";
+        document.getElementById("finalPayable").innerText = "Rs. " + (sub + 250).toLocaleString();
+      }
+    }
+
+    function submitOrder() {
+      var name = document.getElementById("buyerName").value.trim();
+      var phone = document.getElementById("buyerPhone").value.trim();
+      var addr = document.getElementById("buyerAddress").value.trim();
+      if (!name || !phone || !addr) {
+        alert("Please fill Name, Phone and Address.");
+        return;
+      }
+
+      var sub = 0;
+      var listTxt = "";
+      for (var i = 0; i < bag.length; i++) {
+        sub += bag[i].price * bag[i].qty;
+        listTxt += "<div>• " + bag[i].name + " (" + bag[i].opt + ") x" + bag[i].qty + "</div>";
+      }
+
+      document.getElementById("modalContent").innerHTML =
+        "<h2 style='color:#1d7a46; margin-bottom:8px;'>Order Confirmed</h2>" +
+        "<p><b>Name:</b> " + name + "<br><b>Phone:</b> " + phone + "<br><b>Address:</b> " + addr + "</p>" +
+        "<hr style='margin:10px 0;'>" +
+        listTxt +
+        "<p style='margin-top:10px; font-weight:bold; color:#5e1326;'>Total Payable (COD): Rs. " + (sub + 250).toLocaleString() + "</p>" +
+        "<button class='btn-main' style='margin-top:12px;' onclick='closeReceipt()'>OK</button>";
+
+      bag = [];
+      drawBag();
+      toggleDrawer(false);
+      document.getElementById("modalBg").classList.add("open");
+    }
+
+    function closeReceipt() { document.getElementById("modalBg").classList.remove("open"); }
+    function toggleDrawer(show) { document.getElementById("drawerBg").classList.toggle("open", show); }
+
+    drawGrid();
+    drawBag();
+  </script>
+</body>
+</html>
