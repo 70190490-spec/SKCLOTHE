@@ -17,6 +17,9 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
     }
     .brand { font-size: 22px; font-weight: bold; }
     .brand span { color: #f5c85c; }
@@ -65,27 +68,22 @@
       display: flex;
       flex-direction: column;
     }
-    .banner-pic {
-      height: 150px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      padding: 12px;
-      text-align: center;
+    .photo-box {
+      height: 260px;
+      background: #f3eae2;
+      overflow: hidden;
     }
-    .banner-pic small {
-      background: rgba(0,0,0,0.28);
-      padding: 3px 10px;
-      border-radius: 12px;
-      font-size: 11px;
-      margin-bottom: 8px;
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
-    .banner-pic strong { font-size: 18px; color: #ffe299; }
 
     .content { padding: 15px; display: flex; flex-direction: column; flex: 1; }
-    .content p { font-size: 13px; color: #555; margin: 6px 0 12px; flex: 1; }
+    .tag { font-size: 11px; font-weight: bold; color: #9c6b19; text-transform: uppercase; }
+    .content h3 { font-size: 17px; margin: 4px 0; color: #222; }
+    .content p { font-size: 13px; color: #555; margin-bottom: 12px; flex: 1; }
     .cost { font-size: 18px; font-weight: bold; color: #5e1326; margin-bottom: 10px; }
 
     label { display: block; font-size: 12px; font-weight: bold; margin-bottom: 4px; }
@@ -150,11 +148,20 @@
     }
     .cart-list { flex: 1; }
     .c-row {
+      display: flex;
+      gap: 10px;
       border-bottom: 1px solid #eee;
       padding: 10px 0;
       font-size: 13px;
+      align-items: center;
     }
-    .c-row div { color: #666; font-size: 12px; margin: 3px 0; }
+    .c-row img {
+      width: 55px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 5px;
+    }
+    .c-row div { color: #666; font-size: 12px; margin: 2px 0; }
     .c-actions { display: flex; gap: 6px; align-items: center; margin-top: 6px; }
     .c-actions button {
       padding: 3px 9px;
@@ -241,13 +248,79 @@
 
   <script>
     var items = [
-      { id: 1, name: "Crimson Velvet Bridal Lehnga", cat: "Bridal Lehnga", price: 75000, bg: "#6b1226", desc: "Heavy zardozi embroidered velvet lehnga, blouse & dupatta." },
-      { id: 2, name: "Emerald Silk Bridal Lehnga", cat: "Bridal Lehnga", price: 62000, bg: "#14533e", desc: "Pure raw silk flared lehnga with gold dabka border." },
-      { id: 3, name: "Rose Lawn Unstitched 3-Piece", cat: "Unstitched", price: 5500, bg: "#8c2d4b", desc: "Unstitched embroidered lawn shirt, trouser & silk dupatta." },
-      { id: 4, name: "Banarasi Silk Unstitched Suit", cat: "Unstitched", price: 10500, bg: "#7d460b", desc: "Unstitched jacquard raw silk suit with tissue dupatta." },
-      { id: 5, name: "Velvet Unstitched Shawl Suit", cat: "Unstitched", price: 13500, bg: "#4a1742", desc: "Unstitched micro velvet suit with embroidered shawl." },
-      { id: 6, name: "Ivory Gold Festive Gharara", cat: "Festive", price: 19500, bg: "#6b5030", desc: "Festive embroidered kurti with flared gharara & dupatta." }
+      {
+        id: 1,
+        name: "Crimson Velvet Bridal Lehnga",
+        cat: "Bridal Lehnga",
+        price: 75000,
+        bg: "#6b1226",
+        gold: "#f5c85c",
+        img: "https://images.pexels.com/photos/291738/pexels-photo-291738.jpeg?auto=compress&cs=tinysrgb&w=600",
+        desc: "Heavy zardozi embroidered velvet lehnga, blouse & dupatta."
+      },
+      {
+        id: 2,
+        name: "Emerald Silk Bridal Lehnga",
+        cat: "Bridal Lehnga",
+        price: 62000,
+        bg: "#14533e",
+        gold: "#f5c85c",
+        img: "https://images.pexels.com/photos/1488463/pexels-photo-1488463.jpeg?auto=compress&cs=tinysrgb&w=600",
+        desc: "Pure raw silk flared lehnga with gold dabka border."
+      },
+      {
+        id: 3,
+        name: "Rose Lawn Unstitched 3-Piece",
+        cat: "Unstitched",
+        price: 5500,
+        bg: "#8c2d4b",
+        gold: "#ffe299",
+        img: "https://images.pexels.com/photos/994523/pexels-photo-994523.jpeg?auto=compress&cs=tinysrgb&w=600",
+        desc: "Unstitched embroidered lawn shirt, trouser & silk dupatta."
+      },
+      {
+        id: 4,
+        name: "Banarasi Silk Unstitched Suit",
+        cat: "Unstitched",
+        price: 10500,
+        bg: "#7d460b",
+        gold: "#ffe299",
+        img: "https://images.pexels.com/photos/1536619/pexels-photo-1536619.jpeg?auto=compress&cs=tinysrgb&w=600",
+        desc: "Unstitched jacquard raw silk suit with tissue dupatta."
+      },
+      {
+        id: 5,
+        name: "Velvet Unstitched Shawl Suit",
+        cat: "Unstitched",
+        price: 13500,
+        bg: "#4a1742",
+        gold: "#f5c85c",
+        img: "https://images.pexels.com/photos/1926769/pexels-photo-1926769.jpeg?auto=compress&cs=tinysrgb&w=600",
+        desc: "Unstitched micro velvet suit with embroidered shawl."
+      },
+      {
+        id: 6,
+        name: "Ivory Gold Festive Gharara",
+        cat: "Festive",
+        price: 19500,
+        bg: "#6b5030",
+        gold: "#ffe8a3",
+        img: "https://images.pexels.com/photos/1055691/pexels-photo-1055691.jpeg?auto=compress&cs=tinysrgb&w=600",
+        desc: "Festive embroidered kurti with flared gharara & dupatta."
+      }
     ];
+
+    function dressFallback(img, bg, gold, cat) {
+      img.onerror = null;
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="320" viewBox="0 0 300 320">' +
+        '<rect width="300" height="320" fill="' + bg + '"/>' +
+        '<path d="M115 45 L185 45 L196 105 L104 105 Z" fill="none" stroke="' + gold + '" stroke-width="4"/>' +
+        '<path d="M104 112 L196 112 L252 275 L48 275 Z" fill="rgba(255,255,255,0.08)" stroke="' + gold + '" stroke-width="4"/>' +
+        '<line x1="55" y1="252" x2="245" y2="252" stroke="' + gold + '" stroke-width="7"/>' +
+        '<text x="150" y="302" fill="#ffffff" font-size="13" font-family="Arial, sans-serif" text-anchor="middle">' + cat + '</text>' +
+        '</svg>';
+      img.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
 
     var currentCat = "All";
     var bag = [];
@@ -268,11 +341,12 @@
         if (currentCat !== "All" && it.cat !== currentCat) continue;
 
         html += '<div class="box">' +
-          '<div class="banner-pic" style="background:' + it.bg + ';">' +
-            '<small>' + it.cat + '</small>' +
-            '<strong>' + it.name + '</strong>' +
+          '<div class="photo-box">' +
+            '<img src="' + it.img + '" alt="' + it.name + '" onerror="dressFallback(this, \'' + it.bg + '\', \'' + it.gold + '\', \'' + it.cat + '\')" />' +
           '</div>' +
           '<div class="content">' +
+            '<span class="tag">' + it.cat + '</span>' +
+            '<h3>' + it.name + '</h3>' +
             '<p>' + it.desc + '</p>' +
             '<div class="cost">Rs. ' + it.price.toLocaleString() + '</div>' +
             '<label>Select Option:</label>' +
@@ -306,7 +380,7 @@
       if (existing) {
         existing.qty += 1;
       } else {
-        bag.push({ name: prod.name, opt: optText, price: unit, qty: 1 });
+        bag.push({ name: prod.name, img: prod.img, bg: prod.bg, gold: prod.gold, cat: prod.cat, opt: optText, price: unit, qty: 1 });
       }
       drawBag();
       toggleDrawer(true);
@@ -327,13 +401,16 @@
         count += bag[i].qty;
         sub += bag[i].price * bag[i].qty;
         html += '<div class="c-row">' +
-          '<b>' + bag[i].name + '</b>' +
-          '<div>' + bag[i].opt + '</div>' +
-          '<strong>Rs. ' + (bag[i].price * bag[i].qty).toLocaleString() + '</strong>' +
-          '<div class="c-actions">' +
-            '<button onclick="stepQty(' + i + ', -1)">-</button>' +
-            '<span>' + bag[i].qty + '</span>' +
-            '<button onclick="stepQty(' + i + ', 1)">+</button>' +
+          '<img src="' + bag[i].img + '" onerror="dressFallback(this, \'' + bag[i].bg + '\', \'' + bag[i].gold + '\', \'' + bag[i].cat + '\')" />' +
+          '<div style="flex:1;">' +
+            '<b>' + bag[i].name + '</b>' +
+            '<div>' + bag[i].opt + '</div>' +
+            '<strong>Rs. ' + (bag[i].price * bag[i].qty).toLocaleString() + '</strong>' +
+            '<div class="c-actions">' +
+              '<button onclick="stepQty(' + i + ', -1)">-</button>' +
+              '<span>' + bag[i].qty + '</span>' +
+              '<button onclick="stepQty(' + i + ', 1)">+</button>' +
+            '</div>' +
           '</div>' +
         '</div>';
       }
